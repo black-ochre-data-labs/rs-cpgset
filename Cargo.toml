@@ -1,0 +1,19 @@
+[package]
+name = "rs-cpgset"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Prefer zlib-ng (C); flate2 has no "zlib-ng-rs" feature. Fall back to "zlib" if this fails to build.
+flate2 = { version = "1", default-features = false, features = ["zlib-ng"] }
+itoa = "1"
+libc = "0.2"
+memchr = "2"
+mimalloc = { version = "0.1", default-features = false }
+rustc-hash = "2"
+thiserror = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
